@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="MonkeGod#1's archive, a calm static art archive for sketches, finished pieces, and experiments."
+    >
+    <title>MonkeGod#1's archive</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="ambient-field" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#archive" aria-label="MonkeGod#1's archive home">
+        <span class="brand-mark">M1</span>
+        <span class="brand-copy">
+          <span class="brand-title">MonkeGod#1's archive</span>
+          <span class="brand-subtitle">quiet shelf for art and experiments</span>
+        </span>
+      </a>
+
+      <div class="top-actions" aria-label="Site controls">
+        <button class="icon-control" id="motion-toggle" type="button" aria-pressed="false">
+          <span class="motion-icon" aria-hidden="true"></span>
+          <span class="control-label">Motion</span>
+        </button>
+        <button class="icon-control" id="music-toggle" type="button" aria-pressed="false">
+          <span class="music-icon" aria-hidden="true"></span>
+          <span class="control-label" id="music-label">Music</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="archive-title">
+        <div class="intro-copy">
+          <p class="kicker">Static art archive</p>
+          <h1 id="archive-title">MonkeGod#1's archive</h1>
+          <p>
+            A dark grey place for finished pieces, sketchbook scraps, studies,
+            odd experiments, and anything else worth keeping close.
+          </p>
+        </div>
+
+        <dl class="archive-stats" aria-label="Archive stats">
+          <div>
+            <dt>Pieces</dt>
+            <dd id="piece-count">0</dd>
+          </div>
+          <div>
+            <dt>Tags</dt>
+            <dd id="tag-count">0</dd>
+          </div>
+          <div>
+            <dt>Latest</dt>
+            <dd id="latest-date">Soon</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="archive-tools" aria-label="Archive filters">
+        <label class="search-box" for="search-input">
+          <span>Search</span>
+          <input
+            id="search-input"
+            type="search"
+            autocomplete="off"
+            placeholder="Title, tag, note..."
+          >
+        </label>
+        <div class="filter-row" id="tag-filters" aria-label="Filter by tag"></div>
+      </section>
+
+      <section class="gallery-section" id="archive" aria-labelledby="gallery-title">
+        <div class="section-heading">
+          <h2 id="gallery-title">Archive</h2>
+          <p id="gallery-count">Loading pieces...</p>
+        </div>
+        <div class="gallery-grid" id="gallery"></div>
+        <p class="empty-state" id="empty-state" hidden>No pieces match that search.</p>
+      </section>
+    </main>
+
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+      hidden
+    >
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close preview"></button>
+      <div class="lightbox-stage" id="lightbox-stage"></div>
+      <div class="lightbox-info">
+        <p class="kicker" id="lightbox-date"></p>
+        <h2 id="lightbox-title"></h2>
+        <p id="lightbox-description"></p>
+        <div class="lightbox-tags" id="lightbox-tags"></div>
+      </div>
+    </div>
+
+    <script src="archive-data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
